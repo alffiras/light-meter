@@ -78,7 +78,7 @@ svg{ display:block; flex:none; }
 .pips i.done{ background:#fff; } .pips i.now{ background:var(--tint); transform:scale(1.3); }
 .flash{ position:absolute; z-index:5; inset:0; background:#fff; opacity:0; pointer-events:none; }
 .flash.go{ animation:fl .28s var(--ease); } @keyframes fl{ from{ opacity:.55 } to{ opacity:0 } }
-.btn.stop{ background:var(--fill); color:var(--red); }
+.btn.stop{ background:var(--fill); color:var(--red); } .btn.stop svg{ display:none; }
 .cap{ position:absolute; z-index:3; left:12px; bottom:12px; right:12px; padding:8px 12px; border-radius:14px; font-size:14px; font-weight:500; line-height:1.3;
   color:#fff; background:rgba(0,0,0,.36); -webkit-backdrop-filter:blur(18px) saturate(1.6); backdrop-filter:blur(18px) saturate(1.6); box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2); }
 .veil{ position:absolute; z-index:4; inset:0; display:grid; place-items:center; background:rgba(28,28,30,.55); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
@@ -584,7 +584,7 @@ function render(){
   const lux = r.lux * S.cal;
   $("big").classList.remove("dim");
   $("lux").textContent = S.fc ? fmtLux(lux / 10.764) : fmtLux(lux);
-  $("alt").textContent = (S.fc ? fmtLux(lux) + " lux" : fmtLux(lux / 10.764) + " foot-candles") + " · " + describe(lux) + (r.eye > 0 ? " · " + shown(r.eye * S.cal) + " at eye level" : "") + (r.warn ? " · " + r.warn : "");
+  $("alt").textContent = (S.fc ? fmtLux(lux) + " lux" : fmtLux(lux / 10.764) + " foot-candles") + " · " + describe(lux) + (r.warn ? " · " + r.warn : "");
   const v = verdict(lux, r.rough); $("verdict").style.setProperty("--k", v.k); $("vText").textContent = v.t;
   $("mark").hidden = false; $("mark").style.left = pos(lux) + "%";
   const e = r.exif;
