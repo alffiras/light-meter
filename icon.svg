@@ -1,10 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Window Hour: an arched window's patch of light runs down the wall and folds flat onto the desk at y=640. -->
   <defs>
-    <radialGradient id="glow" cx="512" cy="512" r="400" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset=".55" stop-color="#ff9f0a" stop-opacity=".12"/><stop offset="1" stop-color="#ff9f0a" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="w-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1e"/><stop offset="1" stop-color="#2c2a33"/></linearGradient>
+    <linearGradient id="w-desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141416"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+    <radialGradient id="w-haze" gradientUnits="userSpaceOnUse" cx="560" cy="500" r="480"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".16"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="w-sunWall" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="640"><stop offset="0" stop-color="#ff9f0a"/><stop offset="1" stop-color="#ffc874"/></linearGradient>
+    <linearGradient id="w-sunDesk" gradientUnits="userSpaceOnUse" x1="0" y1="640" x2="0" y2="940"><stop offset="0" stop-color="#ffe4b8"/><stop offset="1" stop-color="#fff8ec"/></linearGradient>
+    <mask id="w-win" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#000"/>
+      <path d="M362 1024 V400 A150 150 0 0 1 662 400 V1024 Z" fill="#fff"/>
+    </mask>
   </defs>
-  <rect width="1024" height="1024" fill="#111113"/>
-  <circle cx="512" cy="512" r="400" fill="url(#glow)"/>
-  <circle cx="512" cy="512" r="168" fill="#fff6e0"/>
+  <rect width="1024" height="1024" fill="url(#w-wall)"/>
+  <rect width="1024" height="640" fill="url(#w-haze)"/>
+  <rect y="640" width="1024" height="384" fill="url(#w-desk)"/>
+  <g transform="matrix(1 0 0.12 1 -76.8 0)"><rect width="1024" height="640" fill="url(#w-sunWall)" mask="url(#w-win)"/></g>
+  <g transform="matrix(1 0 0.5 0.6 -320 256)"><rect y="640" width="1024" height="300" fill="url(#w-sunDesk)" mask="url(#w-win)"/></g>
 </svg>
